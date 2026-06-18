@@ -1,0 +1,37 @@
+schema: spec-driven
+
+context: |
+  Project: specific-style-sneakers-app — a scientific archive + fast discovery
+  engine for soccer cleats ("CleatWiki"). Structured catalog spine + unstructured
+  are.na-style curiosities pinned to each cleat.
+
+  Tech stack:
+  - SvelteKit 2 + Svelte 5 (runes), TypeScript
+  - UnoCSS (attributify + preset-icons "i-ph-*")
+  - RxJS for reactive stores (see src/lib/stores/cleats.ts)
+  - SurrealDB Cloud (free tier) as the single persistent source of truth AND
+    the search engine (native full-text indexes/analyzers). Accessed server-side
+    only from SvelteKit endpoints; the browser never connects to the DB directly.
+  - KicksDB (StockX, category=soccer-cleats) is an INGEST source, not the runtime.
+    Cleats are normalized into SurrealDB at ingest; color + release-year are
+    derived at ingest time.
+
+  Decisions locked with the user:
+  - Search/facets: SurrealDB full-text (no Algolia/Orama). Facets hand-built via aggregation.
+  - Accounts: solo-now / multi-user-later. No auth yet. Collections persist per single
+    account/local. Forum/multi-user schema reserved for Phase 2.
+  - Player "wore it" data = a curiosity-block type, curated (not scraped, not an API).
+
+  Conventions:
+  - Educational doc comments that teach Svelte, SRS, and architecture patterns.
+  - Simplicity first; minimal-impact changes; find root causes.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
